@@ -46,7 +46,7 @@ workflows:
         XCODE_PROJECT: VintLog.xcodeproj
         XCODE_SCHEME: VintLog
         BUNDLE_ID: com.wersallabs.vintlog
-        TEAM_ID: 6FY8HHKPS2
+        TEAM_ID: U6UD8P78LM
       # In Codemagic: App settings → Environment variables → this group.
       # APP_STORE_CONNECT_PRIVATE_KEY (.p8 contents, base64 is fine)
       # APP_STORE_CONNECT_KEY_ID
@@ -181,7 +181,7 @@ workflows:
         XCODE_PROJECT: VintLog.xcodeproj
         XCODE_SCHEME: VintLog
         BUNDLE_ID: com.wersallabs.vintlog
-        TEAM_ID: 6FY8HHKPS2
+        TEAM_ID: U6UD8P78LM
         PAGES_URL: https://kerstenwersal635-cyber.github.io/VintLog/
       groups:
         - appstore_credentials
