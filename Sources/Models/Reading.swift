@@ -22,5 +22,5 @@ final class Reading {
     }
 
     var brix: Double { WineMath.brix(fromSG: sg) }
-    var alcohol: Double { WineMath.alcoholFromSG(sg) }
+    var alcohol: Double { WineMath.potentialAlcohol(brix: brix) }
 }
