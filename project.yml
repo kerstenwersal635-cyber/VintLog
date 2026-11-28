@@ -9,7 +9,7 @@ options:
 
 settings:
   base:
-    DEVELOPMENT_TEAM: 6FY8HHKPS2
+    DEVELOPMENT_TEAM: U6UD8P78LM
     CODE_SIGN_STYLE: Manual
     SWIFT_VERSION: "5.9"
     MARKETING_VERSION: "1.0.0"
