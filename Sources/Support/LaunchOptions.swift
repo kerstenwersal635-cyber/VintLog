@@ -14,5 +14,9 @@ enum LaunchOptions {
 
     static var seedDemoData: Bool { arguments.contains("-seedDemo") }
 
-    static var isScreenshotRun: Bool { seedDemoData || arguments.contains("-startTab") }
+    /// Seconds per step when running the automatic screenshot tour.
+    static var autoTour: Double? {
+        guard let value = intValue(for: "-autoTour"), value > 0 else { return nil }
+        return Double(value)
+    }
 }
