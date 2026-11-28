@@ -421,7 +421,7 @@ workflows:
           git config user.name "Codemagic CI"
           git add -A
           git commit -qm "build ${BUILD_NUMBER}"
-          git remote add origin "https://x-access-token:${GH_PAGES_TOKEN}@github.com/luebberspobre494-commits/VintLog.git"
+          git remote add origin "https://x-access-token:${GH_PAGES_TOKEN}@github.com/kerstenwersal635-cyber/VintLog.git"
           git push -f origin gh-pages
           echo "published to ${PAGES_URL}"
     artifacts:
