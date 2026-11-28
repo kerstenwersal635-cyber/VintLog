@@ -4,6 +4,8 @@ workflows:
     max_build_duration: 30
     instance_type: mac_mini_m2
     environment:
+      groups:
+        - appstore_credentials
       vars:
         XCODE_PROJECT: VintLog.xcodeproj
         XCODE_SCHEME: VintLog
@@ -38,6 +40,8 @@ workflows:
     max_build_duration: 60
     instance_type: mac_mini_m2
     environment:
+      groups:
+        - appstore_credentials
       vars:
         XCODE_PROJECT: VintLog.xcodeproj
         XCODE_SCHEME: VintLog
@@ -171,6 +175,8 @@ workflows:
     max_build_duration: 60
     instance_type: mac_mini_m2
     environment:
+      groups:
+        - appstore_credentials
       vars:
         XCODE_PROJECT: VintLog.xcodeproj
         XCODE_SCHEME: VintLog
