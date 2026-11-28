@@ -477,7 +477,7 @@ workflows:
             want="$1"
             for _ in $(seq 1 120); do
               if [ -f "$MARKER" ] && [ "$(cat "$MARKER")" = "$want" ]; then
-                sleep 1
+                sleep 2
                 return 0
               fi
               sleep 0.5
