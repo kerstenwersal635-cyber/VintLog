@@ -12,7 +12,8 @@ struct RootView: View {
     private var isTouring: Bool { LaunchOptions.autoTour != nil }
 
     private var activeTab: Int {
-        isTouring ? min(tourStep, 4) : selection
+        guard isTouring else { return selection }
+        return tourStep == 3 ? 0 : min(tourStep, 4)
     }
 
     private var showingDetail: Bool {
