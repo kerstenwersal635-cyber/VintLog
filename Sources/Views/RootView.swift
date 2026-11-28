@@ -59,7 +59,7 @@ struct RootView: View {
             guard let step = LaunchOptions.autoTour else { return }
             for index in 0...20 {
                 tourStep = index
-                try? await Task.sleep(nanoseconds: UInt64(step * 1_000_000_000))
+                try? await _Concurrency.Task.sleep(nanoseconds: UInt64(step * 1_000_000_000))
             }
         }
     }
