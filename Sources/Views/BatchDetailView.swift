@@ -48,7 +48,7 @@ struct BatchDetailView: View {
                     HStack(spacing: 18) {
                         metric("SG", WineMath.sgText(latest.sg))
                         metric("Brix", WineMath.trim(latest.brix, places: 1))
-                        metric("ABV", String(format: "%.1f%%", latest.alcohol))
+                        metric("Pot. ABV", String(format: "%.1f%%", latest.alcohol))
                         metric("pH", WineMath.trim(latest.ph))
                     }
                     let warning = WineMath.warning(sg: latest.sg, ph: latest.ph)
