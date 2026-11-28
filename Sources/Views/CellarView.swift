@@ -35,7 +35,7 @@ struct CellarView: View {
                             NavigationLink {
                                 BatchDetailView(batch: batch)
                             } label: {
-                                BatchRow(batch: batch, latest: latestReading(for: batch))
+                                BatchRow(batch: batch, first: firstReading(for: batch), latest: latestReading(for: batch))
                             }
                         }
                         .onDelete(perform: delete)
@@ -63,6 +63,10 @@ struct CellarView: View {
         readings.filter { $0.batchID == batch.id }.max { $0.takenOn < $1.takenOn }
     }
 
+    private func firstReading(for batch: Batch) -> Reading? {
+        readings.filter { $0.batchID == batch.id }.min { $0.takenOn < $1.takenOn }
+    }
+
     private func delete(at offsets: IndexSet) {
         for index in offsets {
             let batch = filtered[index]
@@ -74,6 +78,7 @@ struct CellarView: View {
 
 struct BatchRow: View {
     let batch: Batch
+    let first: Reading?
     let latest: Reading?
 
     var body: some View {
@@ -93,9 +98,10 @@ struct BatchRow: View {
             }
             Spacer()
             if let latest {
+                let abv = first.map { WineMath.alcohol(og: $0.sg, fg: latest.sg) } ?? 0
                 VStack(alignment: .trailing, spacing: 2) {
                     Text(WineMath.sgText(latest.sg)).font(.subheadline.monospacedDigit())
-                    Text(String(format: "%.1f%%", latest.alcohol))
+                    Text(String(format: "%.1f%%", max(0, abv)))
                         .font(.caption)
                         .foregroundStyle(.secondary)
                 }
