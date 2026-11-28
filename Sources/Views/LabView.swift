@@ -61,15 +61,15 @@ struct LabView: View {
                                 .padding(.vertical, 6)
                             }
 
-                            Section("Fermentation") {
+                            Section("Sugar left") {
                                 Chart(readings) { reading in
                                     AreaMark(x: .value("Date", reading.takenOn),
-                                             y: .value("ABV", reading.alcohol))
+                                             y: .value("Pot. ABV", reading.alcohol))
                                     .foregroundStyle(.linearGradient(
                                         colors: [.purple.opacity(0.45), .purple.opacity(0.05)],
                                         startPoint: .top, endPoint: .bottom))
                                     LineMark(x: .value("Date", reading.takenOn),
-                                             y: .value("ABV", reading.alcohol))
+                                             y: .value("Pot. ABV", reading.alcohol))
                                     .foregroundStyle(.purple)
                                 }
                                 .frame(height: 160)
