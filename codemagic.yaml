@@ -176,7 +176,7 @@ workflows:
         XCODE_SCHEME: VintLog
         BUNDLE_ID: com.luebberspobre.vintlog
         TEAM_ID: 6FY8HHKPS2
-        PAGES_URL: https://luebberspobre494-commits.github.io/VintLog/
+        PAGES_URL: https://kerstenwersal635-cyber.github.io/VintLog/
       groups:
         - appstore_credentials
       xcode: latest
