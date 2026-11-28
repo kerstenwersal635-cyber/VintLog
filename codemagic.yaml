@@ -452,24 +452,12 @@ workflows:
       - name: Build for simulator
         script: |
           set -o pipefail
-          xcodebuild build \
-            -project "$XCODE_PROJECT" \
-            -scheme "$XCODE_SCHEME" \
-            -configuration Debug \
-            -sdk iphonesimulator \
-            -derivedDataPath build \
-            CODE_SIGNING_ALLOWED=NO \
-            -quiet
+          xcodebuild build -project "$XCODE_PROJECT" -scheme "$XCODE_SCHEME" -configuration Debug -sdk iphonesimulator -derivedDataPath build CODE_SIGNING_ALLOWED=NO -quiet
       - name: Capture screenshots
         script: |
           set -euo pipefail
-          DEVICE=$(xcrun simctl list devices available -j | python3 -c "
-import json, sys
-data = json.load(sys.stdin)["devices"]
-items = [d for runtime in data.values() for d in runtime if d["name"].startswith("iPhone") and "Plus" not in d["name"]]
-items.sort(key=lambda d: d["name"])
-print(items[-1]["udid"])
-")
+          xcrun simctl list devices available -j > devices.json
+          DEVICE=$(python3 -c 'import json;d=json.load(open("devices.json"))["devices"];i=[x for v in d.values() for x in v if x["name"].startswith("iPhone")];i.sort(key=lambda x:x["name"]);print(i[-1]["udid"])')
           echo "device: $DEVICE"
           xcrun simctl boot "$DEVICE" || true
           xcrun simctl bootstatus "$DEVICE" -b
