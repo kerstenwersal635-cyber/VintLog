@@ -468,22 +468,37 @@ workflows:
 
           # One launch only, so the simulator only posts its setup banner once.
           xcrun simctl terminate "$DEVICE" "$BUNDLE_ID" 2>/dev/null || true
-          xcrun simctl launch "$DEVICE" "$BUNDLE_ID" -seedDemo -autoTour 4 >/dev/null
+          xcrun simctl launch "$DEVICE" "$BUNDLE_ID" -seedDemo -autoTour 2 >/dev/null
 
-          capture() {
-            name="$1"
-            sleep "$2"
+          CONTAINER=$(xcrun simctl get_app_container "$DEVICE" "$BUNDLE_ID" data)
+          MARKER="$CONTAINER/Documents/tour.txt"
+
+          wait_for_step() {
+            want="$1"
+            for _ in $(seq 1 120); do
+              if [ -f "$MARKER" ] && [ "$(cat "$MARKER")" = "$want" ]; then
+                sleep 1
+                return 0
+              fi
+              sleep 0.5
+            done
+            echo "timeout waiting for step $want"
+            return 1
+          }
+
+          shoot_step() {
+            want="$1"
+            name="$2"
+            wait_for_step "$want"
             xcrun simctl io "$DEVICE" screenshot "screenshots/$name.png"
             sips -z 2556 1179 "screenshots/$name.png" >/dev/null
             echo "captured $name"
           }
 
-          # Tour: 0 cellar, 1 lab, 2 doses, 3 detail. Six seconds per step,
-          # screenshot taken mid-step so transitions have settled.
-          capture 01-cellar 6
-          capture 02-lab 4
-          capture 03-doses 4
-          capture 04-detail 4
+          shoot_step 0 01-cellar
+          shoot_step 1 02-lab
+          shoot_step 2 03-doses
+          shoot_step 3 04-detail
           ls -l screenshots
     artifacts:
       - screenshots/*.png
