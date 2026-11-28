@@ -7,11 +7,23 @@ struct RootView: View {
 
     @State private var selection: Int = LaunchOptions.startTab
     @State private var seeded = false
+    @State private var tourStep = 0
+
+    private var isTouring: Bool { LaunchOptions.autoTour != nil }
+
+    private var activeTab: Int {
+        isTouring ? min(tourStep, 4) : selection
+    }
+
+    private var showingDetail: Bool {
+        if isTouring { return tourStep == 3 }
+        return LaunchOptions.openFirstBatch
+    }
 
     var body: some View {
-        TabView(selection: $selection) {
+        TabView(selection: Binding(get: { activeTab }, set: { selection = $0 })) {
             Group {
-                if LaunchOptions.openFirstBatch, let first = batches.first {
+                if showingDetail, let first = batches.first {
                     NavigationStack {
                         BatchDetailView(batch: first)
                     }
@@ -42,6 +54,13 @@ struct RootView: View {
             guard !seeded else { return }
             seeded = true
             DemoSeed.seedIfNeeded(context)
+        }
+        .task {
+            guard let step = LaunchOptions.autoTour else { return }
+            for index in 0...20 {
+                tourStep = index
+                try? await Task.sleep(nanoseconds: UInt64(step * 1_000_000_000))
+            }
         }
     }
 }
