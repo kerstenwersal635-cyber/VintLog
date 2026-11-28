@@ -21,6 +21,11 @@ struct RootView: View {
         return LaunchOptions.openFirstBatch
     }
 
+    private func writeTourMarker(_ index: Int) {
+        guard let dir = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask).first else { return }
+        try? "\(index)".write(to: dir.appendingPathComponent("tour.txt"), atomically: true, encoding: .utf8)
+    }
+
     var body: some View {
         TabView(selection: Binding(get: { activeTab }, set: { selection = $0 })) {
             Group {
@@ -60,6 +65,7 @@ struct RootView: View {
             guard let step = LaunchOptions.autoTour else { return }
             for index in 0...20 {
                 tourStep = index
+                writeTourMarker(index)
                 try? await _Concurrency.Task.sleep(nanoseconds: UInt64(step * 1_000_000_000))
             }
         }
